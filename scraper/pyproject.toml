@@ -1,0 +1,46 @@
+[project]
+name = "ai-resume-scraper"
+version = "0.1.0"
+description = "BOSS 直聘 job scraping service for ai-resume project"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.118",
+    "uvicorn[standard]>=0.40",
+    "apscheduler>=3.10",
+    "supabase>=2.10",
+    "kabi-boss-cli>=0.1",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "httpx>=0.28",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "tenacity>=9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scraper_service"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true

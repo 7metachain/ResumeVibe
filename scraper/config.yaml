@@ -1,0 +1,44 @@
+# Scraper task configuration.
+# Edit then call POST /admin/reload-tasks (or restart service) to apply.
+
+keywords:
+  # Tech / engineering
+  - "前端开发"
+  - "Java 后端"
+  - "Python 后端"
+  - "Golang"
+  - "Node.js"
+  - "Android"
+  - "iOS"
+  - "全栈"
+  - "DevOps"
+  - "测试工程师"
+
+  # Data / AI
+  - "数据分析师"
+  - "数据科学家"
+  - "机器学习"
+  - "AI 算法"
+
+  # Product / design
+  - "产品经理"
+  - "AI 产品经理"
+  - "UI/UX 设计"
+
+  # Business
+  - "运营"
+  - "增长"
+  - "市场"
+
+cities:
+  - "北京"
+  - "上海"
+  - "杭州"
+  - "深圳"
+  - "广州"
+
+# Per (keyword, city) pair, max items to fetch per run
+per_task_limit: 30
+
+# Scheduler interval — overrides .env if set
+interval_seconds: 3600
